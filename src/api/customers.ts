@@ -1,7 +1,7 @@
 import { toQueryString } from '../utils/query'
 import { api } from './client'
 import type { operations } from './schema'
-import type { CustomerPage, CustomerResponse, UnmaskRequest } from './types'
+import type { CustomerPage, CustomerResponse, CustomerUpdateRequest, UnmaskRequest } from './types'
 
 /** 고객 목록 검색 조건 (Swagger 문서에서 생성: name, phone, page, size) */
 export type CustomerSearchQuery = NonNullable<operations['getCustomers']['parameters']['query']>
@@ -15,4 +15,14 @@ export function searchCustomers(query: CustomerSearchQuery): Promise<CustomerPag
 export function unmaskCustomer(customerId: number, reason: string): Promise<CustomerResponse> {
   const body: UnmaskRequest = { reason }
   return api.post<CustomerResponse>(`/api/customers/${customerId}/unmask`, body)
+}
+
+/** 고객 정보 수정 (고객명·연락처·이메일) */
+export function updateCustomer(customerId: number, body: CustomerUpdateRequest): Promise<CustomerResponse> {
+  return api.put<CustomerResponse>(`/api/customers/${customerId}`, body)
+}
+
+/** 고객 해지 (논리 삭제, 응답 204) */
+export function closeCustomer(customerId: number): Promise<void> {
+  return api.delete<void>(`/api/customers/${customerId}`)
 }

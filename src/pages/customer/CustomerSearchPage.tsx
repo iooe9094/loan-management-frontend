@@ -86,11 +86,18 @@ function CustomerSearchPage() {
     request(INITIAL_QUERY)
   }, [request])
 
+  /** 새 조건으로 조회 (선택 해제) */
   const load = (next: CustomerSearchQuery) => {
     setQuery(next)
     setLoading(true)
     setSelectedId(null)
     request(next)
+  }
+
+  /** 지금 조건 그대로 다시 조회 (선택 유지) → 수정·해지 결과 반영 */
+  const reload = () => {
+    setLoading(true)
+    request(query)
   }
 
   const handleSearch = (values: SearchForm) => {
@@ -163,7 +170,7 @@ function CustomerSearchPage() {
       </Card>
 
       {/* key: 다른 고객을 선택하면 상세 패널을 새로 만들어 원본 표시 상태가 남지 않게 함 */}
-      {selected && <CustomerDetailPanel key={selected.customerId} customer={selected} />}
+      {selected && <CustomerDetailPanel key={selected.customerId} customer={selected} onChanged={reload} />}
     </div>
   )
 }
