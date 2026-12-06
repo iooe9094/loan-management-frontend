@@ -69,3 +69,6 @@ export type OverdueStatisticsResponse = Schemas['OverdueStatisticsResponse']
 export type OverdueBucketRow = Schemas['OverdueBucketRow']
 export type OverdueAccountRow = Schemas['OverdueAccountRow']
 export type OverdueBucket = NonNullable<OverdueBucketRow['bucket']>
+
+// 개인정보 접속기록
+export type PrivacyAccessLogResponse = Schemas['PrivacyAccessLogResponse']

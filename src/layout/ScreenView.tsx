@@ -1,24 +1,28 @@
+import { Suspense, lazy } from 'react'
+import { Spin } from 'antd'
 import type { Screen } from '../menu'
-import AccountSearchPage from '../pages/account/AccountSearchPage'
-import BatchPage from '../pages/admin/BatchPage'
-import BusinessDatePage from '../pages/admin/BusinessDatePage'
-import ApplicationReviewPage from '../pages/application/ApplicationReviewPage'
-import LoanApplyPage from '../pages/application/LoanApplyPage'
-import LoanExecutePage from '../pages/application/LoanExecutePage'
-import CustomerRegisterPage from '../pages/customer/CustomerRegisterPage'
-import CustomerSearchPage from '../pages/customer/CustomerSearchPage'
-import ProductManagePage from '../pages/product/ProductManagePage'
-import RepaymentPage from '../pages/repayment/RepaymentPage'
-import ScreenPlaceholder from '../pages/ScreenPlaceholder'
-import DashboardPage from '../pages/statistics/DashboardPage'
-import OverdueStatusPage from '../pages/statistics/OverdueStatusPage'
+
+// 화면별 코드 분할: 화면을 처음 열 때 그 화면의 코드만 내려받음
+const CustomerSearchPage = lazy(() => import('../pages/customer/CustomerSearchPage'))
+const CustomerRegisterPage = lazy(() => import('../pages/customer/CustomerRegisterPage'))
+const ProductManagePage = lazy(() => import('../pages/product/ProductManagePage'))
+const LoanApplyPage = lazy(() => import('../pages/application/LoanApplyPage'))
+const ApplicationReviewPage = lazy(() => import('../pages/application/ApplicationReviewPage'))
+const LoanExecutePage = lazy(() => import('../pages/application/LoanExecutePage'))
+const AccountSearchPage = lazy(() => import('../pages/account/AccountSearchPage'))
+const RepaymentPage = lazy(() => import('../pages/repayment/RepaymentPage'))
+const DashboardPage = lazy(() => import('../pages/statistics/DashboardPage'))
+const OverdueStatusPage = lazy(() => import('../pages/statistics/OverdueStatusPage'))
+const BusinessDatePage = lazy(() => import('../pages/admin/BusinessDatePage'))
+const BatchPage = lazy(() => import('../pages/admin/BatchPage'))
+const PrivacyAccessLogPage = lazy(() => import('../pages/admin/PrivacyAccessLogPage'))
 
 type Props = {
   screen: Screen
 }
 
-/** 화면번호 → 실제 화면 연결 (화면을 만들 때마다 case를 하나씩 추가) */
-function ScreenView({ screen }: Props) {
+/** 화면번호 → 실제 화면 */
+function ScreenContent({ screen }: Props) {
   switch (screen.code) {
     case '1100':
       return <CustomerSearchPage />
@@ -44,9 +48,25 @@ function ScreenView({ screen }: Props) {
       return <BusinessDatePage />
     case '9200':
       return <BatchPage />
+    case '9300':
+      return <PrivacyAccessLogPage />
     default:
-      return <ScreenPlaceholder screen={screen} />
+      return null
   }
+}
+
+function ScreenView({ screen }: Props) {
+  return (
+    <Suspense
+      fallback={
+        <div className="panel-loading">
+          <Spin />
+        </div>
+      }
+    >
+      <ScreenContent screen={screen} />
+    </Suspense>
+  )
 }
 
 export default ScreenView

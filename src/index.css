@@ -1,3 +1,4 @@
+/* ===== 기본 ===== */
 html,
 body,
 #root {
@@ -54,7 +55,7 @@ body {
   text-align: center;
 }
 
-/* ===== 업무 화면 ===== */
+/* ===== 단말 레이아웃 ===== */
 .app-root {
   height: 100%;
 }
@@ -95,6 +96,11 @@ body {
   background: #f0f2f5;
 }
 
+.screen-search {
+  padding: 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
 /* ===== 헤더 정보 ===== */
 .business-date {
   padding: 0 10px;
@@ -126,12 +132,6 @@ body {
   color: #ffffff;
 }
 
-/* ===== 화면번호 입력 ===== */
-.screen-search {
-  padding: 8px;
-  border-bottom: 1px solid #f0f0f0;
-}
-
 /* ===== MDI 탭 ===== */
 .mdi-tabs {
   flex: 1;
@@ -157,10 +157,6 @@ body {
   justify-content: center;
 }
 
-.placeholder-input {
-  max-width: 320px;
-}
-
 /* ===== 업무 화면 공통 ===== */
 .screen {
   display: flex;
@@ -168,10 +164,29 @@ body {
   gap: 12px;
 }
 
+.panel-loading {
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+}
+
+.section-title {
+  margin-top: 16px !important;
+}
+
+.hint {
+  margin: 8px 0 0;
+}
+
 .numeric {
   font-variant-numeric: tabular-nums;
 }
 
+.form-narrow {
+  max-width: 480px;
+}
+
+/* ===== 표 ===== */
 .clickable-rows .ant-table-row {
   cursor: pointer;
 }
@@ -180,8 +195,17 @@ body {
   background: #e6f0fa;
 }
 
-.form-narrow {
-  max-width: 480px;
+.row-overdue > td {
+  background: #fff1f0;
+}
+
+.summary-row > td {
+  font-weight: 600;
+  background: #fafafa;
+}
+
+.table-under-form {
+  margin-top: 12px;
 }
 
 /* ===== 입력 부품 ===== */
@@ -201,10 +225,6 @@ input.masked-text {
   width: 100%;
 }
 
-.section-title {
-  margin-top: 16px !important;
-}
-
 .select-status {
   width: 120px;
 }
@@ -213,19 +233,13 @@ input.masked-text {
   width: 280px;
 }
 
-.row-overdue > td {
-  background: #fff1f0;
+.amount-field {
+  width: 260px;
 }
 
-.summary-row > td {
-  font-weight: 600;
-  background: #fafafa;
-}
-
-.panel-loading {
-  display: flex;
-  justify-content: center;
-  padding: 24px;
+/* ===== 업무별 ===== */
+.product-summary {
+  margin-bottom: 16px;
 }
 
 .due-total {
@@ -239,24 +253,13 @@ input.masked-text {
   margin-top: 12px;
 }
 
-.amount-field {
-  width: 260px;
-}
-
-.table-under-form {
-  margin-top: 12px;
-}
-
 .business-date-big {
   color: #1f4e79;
   font-size: 18px;
   font-weight: 700;
 }
 
-.hint {
-  margin: 8px 0 0;
-}
-
+/* ===== 통계 ===== */
 .stat-card .ant-statistic-content {
   font-size: 20px;
   font-variant-numeric: tabular-nums;
