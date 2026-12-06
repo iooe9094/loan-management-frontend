@@ -24,3 +24,13 @@ export type LoanProductResponse = Schemas['LoanProductResponse']
 export type LoanProductCreateRequest = Schemas['LoanProductCreateRequest']
 export type ProductStatus = Schemas['ProductStatusChangeRequest']['status']
 export type RepaymentMethod = Schemas['LoanProductCreateRequest']['repaymentMethod']
+
+// 대출 신청·심사
+export type LoanApplicationResponse = Schemas['LoanApplicationResponse']
+export type LoanApplicationPage = Schemas['PageResponseLoanApplicationResponse']
+export type LoanApplicationCreateRequest = Schemas['LoanApplicationCreateRequest']
+export type LoanApplicationHistoryResponse = Schemas['LoanApplicationHistoryResponse']
+export type ApplicationStatus = NonNullable<LoanApplicationResponse['status']>
+export type ApproveRequest = Schemas['ApproveRequest']
+export type ReasonRequest = Schemas['ReasonRequest']
+export type ReviewStartRequest = Schemas['ReviewStartRequest']

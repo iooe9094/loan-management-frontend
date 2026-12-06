@@ -963,18 +963,6 @@ export interface components {
             /** Format: date-time */
             lastLoginAt?: string;
         };
-        LoanApplicationSearchCondition: {
-            /** Format: int64 */
-            customerId?: number;
-            /** @enum {string} */
-            status?: "RECEIVED" | "REVIEWING" | "APPROVED" | "REJECTED" | "CANCELLED" | "EXECUTED";
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            offset?: number;
-        };
         PageResponseLoanApplicationResponse: {
             content?: components["schemas"]["LoanApplicationResponse"][];
             /** Format: int32 */
@@ -1354,8 +1342,11 @@ export interface operations {
     };
     getApplications: {
         parameters: {
-            query: {
-                condition: components["schemas"]["LoanApplicationSearchCondition"];
+            query?: {
+                customerId?: number;
+                status?: "RECEIVED" | "REVIEWING" | "APPROVED" | "REJECTED" | "CANCELLED" | "EXECUTED";
+                page?: number;
+                size?: number;
             };
             header?: never;
             path?: never;
