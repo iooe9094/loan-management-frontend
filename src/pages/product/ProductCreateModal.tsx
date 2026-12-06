@@ -20,11 +20,21 @@ type FormValues = {
   repaymentMethod: RepaymentMethod
 }
 
+// ===== 백엔드 LoanProductCreateRequest와 같은 규칙 (화면은 편의, 최종 검증은 서버) =====
+/** 영문 대문자 + '-' + 숫자 3자리 */
+const PRODUCT_CODE_PATTERN = /^[A-Z]+-\d{3}$/
+/** 법정 최고금리 연 20% */
+const MIN_RATE = 0.001
+const MAX_RATE = 20
+const MAX_TERM_MONTHS = 480
+
 /** 서버의 범위 검증(@AssertTrue) 오류를 해당 입력칸 아래에 표시 */
 const FIELD_ALIASES = {
   amountRangeValid: 'maxAmount',
   termRangeValid: 'maxTermMonths',
 }
+
+const POSITIVE_AMOUNT: FormRule = { type: 'number', min: 1, message: '금액은 0보다 커야 합니다.' }
 
 /** 최댓값 ≥ 최솟값 검사 (서버 검사와 같은 규칙을 화면에서 먼저) */
 function notLessThan(minField: keyof FormValues, message: string): FormRule {
@@ -98,9 +108,12 @@ function ProductCreateModal({ onCancel, onSaved }: Props) {
               label="상품코드"
               name="productCode"
               normalize={(value?: string) => value?.toUpperCase()}
-              rules={[{ required: true, whitespace: true, message: '상품코드를 입력해 주세요.' }]}
+              rules={[
+                { required: true, whitespace: true, message: '상품코드를 입력해 주세요.' },
+                { pattern: PRODUCT_CODE_PATTERN, message: '영문 대문자-숫자 3자리 형식입니다. (예: CREDIT-001)' },
+              ]}
             >
-              <Input maxLength={30} />
+              <Input maxLength={30} placeholder="CREDIT-001" />
             </Form.Item>
           </Col>
           <Col span={16}>
@@ -109,14 +122,34 @@ function ProductCreateModal({ onCancel, onSaved }: Props) {
               name="productName"
               rules={[{ required: true, whitespace: true, message: '상품명을 입력해 주세요.' }]}
             >
-              <Input maxLength={100} />
+              <Input maxLength={100} showCount />
             </Form.Item>
           </Col>
         </Row>
         <Row gutter={12}>
           <Col span={8}>
-            <Form.Item label="금리 (연)" name="interestRate" rules={[{ required: true, message: '금리를 입력해 주세요.' }]}>
-              <InputNumber<number> className="number-input" min={0} max={100} step={0.1} precision={2} suffix="%" />
+            <Form.Item
+              label="금리 (연)"
+              name="interestRate"
+              extra="법정 최고금리 연 20% 이하"
+              rules={[
+                { required: true, message: '금리를 입력해 주세요.' },
+                {
+                  type: 'number',
+                  min: MIN_RATE,
+                  max: MAX_RATE,
+                  message: `금리는 0보다 크고 ${MAX_RATE}% 이하여야 합니다.`,
+                },
+              ]}
+            >
+              <InputNumber<number>
+                className="number-input"
+                min={0}
+                max={MAX_RATE}
+                step={0.1}
+                precision={3}
+                suffix="%"
+              />
             </Form.Item>
           </Col>
           <Col span={16}>
@@ -131,7 +164,11 @@ function ProductCreateModal({ onCancel, onSaved }: Props) {
         </Row>
         <Row gutter={12}>
           <Col span={12}>
-            <Form.Item label="최소 금액" name="minAmount" rules={[{ required: true, message: '최소 금액을 입력해 주세요.' }]}>
+            <Form.Item
+              label="최소 금액"
+              name="minAmount"
+              rules={[{ required: true, message: '최소 금액을 입력해 주세요.' }, POSITIVE_AMOUNT]}
+            >
               <AmountInput />
             </Form.Item>
           </Col>
@@ -142,6 +179,7 @@ function ProductCreateModal({ onCancel, onSaved }: Props) {
               dependencies={['minAmount']}
               rules={[
                 { required: true, message: '최대 금액을 입력해 주세요.' },
+                POSITIVE_AMOUNT,
                 notLessThan('minAmount', '최대 금액은 최소 금액 이상이어야 합니다.'),
               ]}
             >
@@ -156,7 +194,13 @@ function ProductCreateModal({ onCancel, onSaved }: Props) {
               name="minTermMonths"
               rules={[{ required: true, message: '최소 기간을 입력해 주세요.' }]}
             >
-              <InputNumber<number> className="number-input" min={1} max={600} precision={0} suffix="개월" />
+              <InputNumber<number>
+                className="number-input"
+                min={1}
+                max={MAX_TERM_MONTHS}
+                precision={0}
+                suffix="개월"
+              />
             </Form.Item>
           </Col>
           <Col span={12}>
@@ -169,7 +213,13 @@ function ProductCreateModal({ onCancel, onSaved }: Props) {
                 notLessThan('minTermMonths', '최대 기간은 최소 기간 이상이어야 합니다.'),
               ]}
             >
-              <InputNumber<number> className="number-input" min={1} max={600} precision={0} suffix="개월" />
+              <InputNumber<number>
+                className="number-input"
+                min={1}
+                max={MAX_TERM_MONTHS}
+                precision={0}
+                suffix="개월"
+              />
             </Form.Item>
           </Col>
         </Row>
