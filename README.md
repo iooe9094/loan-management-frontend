@@ -1,7 +1,7 @@
 # 여신관리시스템 화면 (loan-management-frontend)
 
 은행 내부 직원이 쓰는 **여신 단말 화면**입니다. 고객 관리부터 대출 신청·심사·실행, 상환, 연체 관리, 통계, 관리자 업무까지 **13개 화면**으로 구성했습니다.
-백엔드 API는 별도 저장소 **[loan-management-system](https://github.com/iooe9094/loan-management-system)**에 있습니다.
+백엔드 API는 별도 저장소 [loan-management-system](https://github.com/iooe9094/loan-management-system)에 있습니다.
 
 ![여러 화면을 탭으로 열어 둔 모습](docs/screenshots/06-dashboard.png)
 
