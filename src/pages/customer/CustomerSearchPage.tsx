@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { App, Button, Card, Form, Input, Table, Tag } from 'antd'
+import { App, Button, Card, Form, Input, Table } from 'antd'
 import type { TableProps } from 'antd'
 import { ReloadOutlined, SearchOutlined } from '@ant-design/icons'
 import { searchCustomers } from '../../api/customers'
@@ -7,6 +7,8 @@ import type { CustomerSearchQuery } from '../../api/customers'
 import type { CustomerPage, CustomerResponse } from '../../api/types'
 import { toErrorMessage } from '../../utils/error'
 import { formatDate, formatDateTime } from '../../utils/format'
+import CustomerDetailPanel from './CustomerDetailPanel'
+import CustomerStatusTag from './CustomerStatusTag'
 
 type SearchForm = {
   name?: string
@@ -15,20 +17,6 @@ type SearchForm = {
 
 const DEFAULT_PAGE_SIZE = 10
 const INITIAL_QUERY: CustomerSearchQuery = { page: 1, size: DEFAULT_PAGE_SIZE }
-
-/** 고객 상태 표시 (모르는 값이면 서버 값을 그대로 표시) */
-const STATUS_TAGS: Record<string, { color: string; label: string }> = {
-  ACTIVE: { color: 'green', label: '정상' },
-  CLOSED: { color: 'default', label: '해지' },
-}
-
-function renderStatus(status?: string) {
-  if (!status) {
-    return '-'
-  }
-  const tag = STATUS_TAGS[status]
-  return tag ? <Tag color={tag.color}>{tag.label}</Tag> : <Tag>{status}</Tag>
-}
 
 const COLUMNS: TableProps<CustomerResponse>['columns'] = [
   { title: '고객번호', dataIndex: 'customerId', width: 90, align: 'center' },
@@ -43,7 +31,13 @@ const COLUMNS: TableProps<CustomerResponse>['columns'] = [
   },
   { title: '연락처', dataIndex: 'phone', width: 140, className: 'numeric' },
   { title: '이메일', dataIndex: 'email', ellipsis: true, render: (value?: string) => value || '-' },
-  { title: '상태', dataIndex: 'status', width: 80, align: 'center', render: renderStatus },
+  {
+    title: '상태',
+    dataIndex: 'status',
+    width: 80,
+    align: 'center',
+    render: (value?: string) => <CustomerStatusTag status={value} />,
+  },
   {
     title: '등록일시',
     dataIndex: 'createdAt',
@@ -118,6 +112,8 @@ function CustomerSearchPage() {
     load({ ...query, page: size === query.size ? page : 1, size })
   }
 
+  const selected = result?.content?.find((customer) => customer.customerId === selectedId)
+
   return (
     <div className="screen">
       <Card size="small" title="검색 조건">
@@ -165,6 +161,9 @@ function CustomerSearchPage() {
           }}
         />
       </Card>
+
+      {/* key: 다른 고객을 선택하면 상세 패널을 새로 만들어 원본 표시 상태가 남지 않게 함 */}
+      {selected && <CustomerDetailPanel key={selected.customerId} customer={selected} />}
     </div>
   )
 }
