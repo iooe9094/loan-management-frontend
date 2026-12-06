@@ -88,8 +88,10 @@ body {
 }
 
 .app-content {
-  padding: 12px;
-  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
   background: #f0f2f5;
 }
 
@@ -122,4 +124,39 @@ body {
 .session-extend {
   padding: 0 4px;
   color: #ffffff;
+}
+
+/* ===== 화면번호 입력 ===== */
+.screen-search {
+  padding: 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* ===== MDI 탭 ===== */
+.mdi-tabs {
+  flex: 1;
+  min-height: 0;
+}
+
+.mdi-tabs > .ant-tabs-nav {
+  margin: 0;
+  padding: 6px 8px 0;
+  background: #ffffff;
+}
+
+.mdi-tabs > .ant-tabs-content-holder {
+  min-height: 0;
+  padding: 12px;
+  overflow: auto;
+}
+
+.mdi-empty {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder-input {
+  max-width: 320px;
 }

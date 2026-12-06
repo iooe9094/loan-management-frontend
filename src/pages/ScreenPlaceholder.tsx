@@ -1,4 +1,4 @@
-import { Card, Typography } from 'antd'
+import { Card, Input, Typography } from 'antd'
 import type { Screen } from '../menu'
 
 type Props = {
@@ -8,7 +8,8 @@ type Props = {
 function ScreenPlaceholder({ screen }: Props) {
   return (
     <Card size="small" title={`[${screen.code}] ${screen.title}`}>
-      <Typography.Text type="secondary">준비 중인 화면입니다.</Typography.Text>
+      <Typography.Paragraph type="secondary">준비 중인 화면입니다.</Typography.Paragraph>
+      <Input placeholder="탭 상태 유지 확인용 입력칸" className="placeholder-input" />
     </Card>
   )
 }
