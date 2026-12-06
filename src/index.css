@@ -195,3 +195,8 @@ input.masked-text {
   color: #8c8c8c;
   cursor: pointer;
 }
+
+/* 숫자 입력칸(금액·금리·기간)을 칸 너비에 맞춤 */
+.number-input {
+  width: 100%;
+}

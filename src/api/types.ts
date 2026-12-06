@@ -18,3 +18,9 @@ export type CustomerCreateRequest = Schemas['CustomerCreateRequest']
 export type CustomerUpdateRequest = Schemas['CustomerUpdateRequest']
 export type ResidentNoSearchRequest = Schemas['ResidentNoSearchRequest']
 export type UnmaskRequest = Schemas['UnmaskRequest']
+
+// 대출상품
+export type LoanProductResponse = Schemas['LoanProductResponse']
+export type LoanProductCreateRequest = Schemas['LoanProductCreateRequest']
+export type ProductStatus = Schemas['ProductStatusChangeRequest']['status']
+export type RepaymentMethod = Schemas['LoanProductCreateRequest']['repaymentMethod']
