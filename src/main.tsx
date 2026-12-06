@@ -1,12 +1,13 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
-import { ConfigProvider } from 'antd'
+import { App as AntApp, ConfigProvider } from 'antd'
 import koKR from 'antd/locale/ko_KR'
 import dayjs from 'dayjs'
 import 'dayjs/locale/ko'
 import './index.css'
 import App from './App.tsx'
+import AuthProvider from './auth/AuthProvider'
 
 dayjs.locale('ko')
 
@@ -21,9 +22,13 @@ const THEME = {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ConfigProvider locale={koKR} theme={THEME}>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
+      <AntApp>
+        <BrowserRouter>
+          <AuthProvider>
+            <App />
+          </AuthProvider>
+        </BrowserRouter>
+      </AntApp>
     </ConfigProvider>
   </StrictMode>,
 )

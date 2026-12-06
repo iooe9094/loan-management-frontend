@@ -9,6 +9,52 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
 }
 
+.app-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+/* ===== 로그인 ===== */
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: #1f4e79;
+}
+
+.login-box {
+  width: 340px;
+  padding: 32px 28px 24px;
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.login-title {
+  color: #1f4e79;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.login-subtitle {
+  margin: 4px 0 24px;
+  color: #8c8c8c;
+  text-align: center;
+}
+
+.login-notice {
+  margin-top: 20px;
+  color: #8c8c8c;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ===== 업무 화면 ===== */
 .app-root {
   height: 100%;
 }
@@ -16,6 +62,7 @@ body {
 .app-header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   height: 48px;
   padding: 0 16px;
   line-height: 48px;
@@ -26,6 +73,13 @@ body {
   color: #ffffff;
   font-size: 16px;
   font-weight: 700;
+}
+
+.app-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
 }
 
 .app-sider {
