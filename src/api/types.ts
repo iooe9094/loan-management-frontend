@@ -10,6 +10,12 @@ export type StaffResponse = Schemas['StaffResponse']
 
 // 영업일
 export type BusinessDateResponse = Schemas['BusinessDateResponse']
+export type BusinessDateChangeRequest = Schemas['BusinessDateChangeRequest']
+
+// 배치
+export type BatchRunResponse = Schemas['BatchRunResponse']
+export type BatchJobHistoryResponse = Schemas['BatchJobHistoryResponse']
+export type BatchStatus = NonNullable<BatchJobHistoryResponse['status']>
 
 // 고객
 export type CustomerResponse = Schemas['CustomerResponse']

@@ -1,5 +1,7 @@
 import type { Screen } from '../menu'
 import AccountSearchPage from '../pages/account/AccountSearchPage'
+import BatchPage from '../pages/admin/BatchPage'
+import BusinessDatePage from '../pages/admin/BusinessDatePage'
 import ApplicationReviewPage from '../pages/application/ApplicationReviewPage'
 import LoanApplyPage from '../pages/application/LoanApplyPage'
 import LoanExecutePage from '../pages/application/LoanExecutePage'
@@ -32,6 +34,10 @@ function ScreenView({ screen }: Props) {
       return <AccountSearchPage />
     case '4200':
       return <RepaymentPage />
+    case '9100':
+      return <BusinessDatePage />
+    case '9200':
+      return <BatchPage />
     default:
       return <ScreenPlaceholder screen={screen} />
   }

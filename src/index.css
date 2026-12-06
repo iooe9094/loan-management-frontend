@@ -246,3 +246,13 @@ input.masked-text {
 .table-under-form {
   margin-top: 12px;
 }
+
+.business-date-big {
+  color: #1f4e79;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.hint {
+  margin: 8px 0 0;
+}
