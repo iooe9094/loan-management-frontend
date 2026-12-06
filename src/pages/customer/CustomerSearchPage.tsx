@@ -1,22 +1,35 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { App, Button, Card, Form, Input, Table } from 'antd'
+import { App, Button, Card, Form, Input, Segmented, Table, Typography } from 'antd'
 import type { TableProps } from 'antd'
 import { ReloadOutlined, SearchOutlined } from '@ant-design/icons'
-import { searchCustomers } from '../../api/customers'
+import { searchByResidentNo, searchCustomers } from '../../api/customers'
 import type { CustomerSearchQuery } from '../../api/customers'
 import type { CustomerPage, CustomerResponse } from '../../api/types'
+import ResidentNoInput from '../../components/ResidentNoInput'
 import { toErrorMessage } from '../../utils/error'
 import { formatDate, formatDateTime } from '../../utils/format'
+import { RESIDENT_NO_PATTERN } from '../../utils/residentNo'
 import CustomerDetailPanel from './CustomerDetailPanel'
 import CustomerStatusTag from './CustomerStatusTag'
+
+type SearchMode = 'basic' | 'residentNo'
 
 type SearchForm = {
   name?: string
   phone?: string
 }
 
+type ResidentNoForm = {
+  residentNo: string
+}
+
 const DEFAULT_PAGE_SIZE = 10
 const INITIAL_QUERY: CustomerSearchQuery = { page: 1, size: DEFAULT_PAGE_SIZE }
+
+const SEARCH_MODES = [
+  { label: '이름·연락처', value: 'basic' as const },
+  { label: '실명번호', value: 'residentNo' as const },
+]
 
 const COLUMNS: TableProps<CustomerResponse>['columns'] = [
   { title: '고객번호', dataIndex: 'customerId', width: 90, align: 'center' },
@@ -50,6 +63,8 @@ const COLUMNS: TableProps<CustomerResponse>['columns'] = [
 function CustomerSearchPage() {
   const { message } = App.useApp()
   const [form] = Form.useForm<SearchForm>()
+  const [residentNoForm] = Form.useForm<ResidentNoForm>()
+  const [mode, setMode] = useState<SearchMode>('basic')
   const [query, setQuery] = useState<CustomerSearchQuery>(INITIAL_QUERY)
   const [result, setResult] = useState<CustomerPage | null>(null)
   const [loading, setLoading] = useState(true)
@@ -114,6 +129,33 @@ function CustomerSearchPage() {
     load({ page: 1, size: query.size })
   }
 
+  const handleResidentNoSearch = async (values: ResidentNoForm) => {
+    const seq = ++requestSeq.current
+    setLoading(true)
+    setSelectedId(null)
+    // 실명번호를 화면 메모리에 남기지 않도록 바로 비움
+    residentNoForm.resetFields()
+    try {
+      const customer = await searchByResidentNo(values.residentNo)
+      if (seq !== requestSeq.current) {
+        return
+      }
+      setQuery({ page: 1, size: query.size })
+      setResult({ content: [customer], page: 1, size: query.size, totalCount: 1, totalPages: 1 })
+      setSelectedId(customer.customerId ?? null)
+    } catch (error) {
+      if (seq !== requestSeq.current) {
+        return
+      }
+      setResult({ content: [], page: 1, size: query.size, totalCount: 0, totalPages: 0 })
+      message.warning(toErrorMessage(error))
+    } finally {
+      if (seq === requestSeq.current) {
+        setLoading(false)
+      }
+    }
+  }
+
   const handlePageChange = (page: number, size: number) => {
     // 한 페이지 건수를 바꾸면 1페이지부터 다시
     load({ ...query, page: size === query.size ? page : 1, size })
@@ -123,25 +165,58 @@ function CustomerSearchPage() {
 
   return (
     <div className="screen">
-      <Card size="small" title="검색 조건">
-        <Form form={form} layout="inline" onFinish={handleSearch}>
-          <Form.Item label="고객명" name="name">
-            <Input allowClear maxLength={50} />
-          </Form.Item>
-          <Form.Item label="연락처" name="phone">
-            <Input allowClear maxLength={20} />
-          </Form.Item>
-          <Form.Item>
-            <Button type="primary" htmlType="submit" icon={<SearchOutlined />}>
-              조회
-            </Button>
-          </Form.Item>
-          <Form.Item>
-            <Button icon={<ReloadOutlined />} onClick={handleReset}>
-              초기화
-            </Button>
-          </Form.Item>
-        </Form>
+      <Card
+        size="small"
+        title="검색 조건"
+        extra={<Segmented<SearchMode> size="small" options={SEARCH_MODES} value={mode} onChange={setMode} />}
+      >
+        {mode === 'basic' ? (
+          <Form form={form} layout="inline" onFinish={handleSearch}>
+            <Form.Item label="고객명" name="name">
+              <Input allowClear maxLength={50} />
+            </Form.Item>
+            <Form.Item label="연락처" name="phone">
+              <Input allowClear maxLength={20} />
+            </Form.Item>
+            <Form.Item>
+              <Button type="primary" htmlType="submit" icon={<SearchOutlined />}>
+                조회
+              </Button>
+            </Form.Item>
+            <Form.Item>
+              <Button icon={<ReloadOutlined />} onClick={handleReset}>
+                초기화
+              </Button>
+            </Form.Item>
+          </Form>
+        ) : (
+          <Form
+            form={residentNoForm}
+            layout="inline"
+            onFinish={(values: ResidentNoForm) => void handleResidentNoSearch(values)}
+          >
+            <Form.Item
+              label="실명번호"
+              name="residentNo"
+              rules={[
+                { required: true, message: '실명번호를 입력해 주세요.' },
+                { pattern: RESIDENT_NO_PATTERN, message: '숫자 13자리를 입력해 주세요.' },
+              ]}
+            >
+              <ResidentNoInput />
+            </Form.Item>
+            <Form.Item>
+              <Button type="primary" htmlType="submit" icon={<SearchOutlined />}>
+                조회
+              </Button>
+            </Form.Item>
+            <Form.Item>
+              <Typography.Text type="secondary">
+                실명번호는 주소(URL)에 남지 않도록 요청 본문으로 전송됩니다.
+              </Typography.Text>
+            </Form.Item>
+          </Form>
+        )}
       </Card>
 
       <Card size="small" title="고객 목록">

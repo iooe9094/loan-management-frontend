@@ -179,3 +179,19 @@ body {
 .row-selected > td {
   background: #e6f0fa;
 }
+
+.form-narrow {
+  max-width: 480px;
+}
+
+/* ===== 입력 부품 ===== */
+/* 실명번호 가림: 글자를 ●로 표시 (비밀번호 칸이 아니므로 브라우저가 저장을 제안하지 않음) */
+.masked-text input,
+input.masked-text {
+  -webkit-text-security: disc;
+}
+
+.input-icon-button {
+  color: #8c8c8c;
+  cursor: pointer;
+}

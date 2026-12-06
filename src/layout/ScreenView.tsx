@@ -1,4 +1,5 @@
 import type { Screen } from '../menu'
+import CustomerRegisterPage from '../pages/customer/CustomerRegisterPage'
 import CustomerSearchPage from '../pages/customer/CustomerSearchPage'
 import ScreenPlaceholder from '../pages/ScreenPlaceholder'
 
@@ -11,6 +12,8 @@ function ScreenView({ screen }: Props) {
   switch (screen.code) {
     case '1100':
       return <CustomerSearchPage />
+    case '1200':
+      return <CustomerRegisterPage />
     default:
       return <ScreenPlaceholder screen={screen} />
   }
