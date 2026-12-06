@@ -3,8 +3,8 @@ import { App, Button, Empty, Input, Layout, Menu, Tabs } from 'antd'
 import type { MenuProps, TabsProps } from 'antd'
 import { useAuth } from '../auth/useAuth'
 import { MENU_GROUPS, findScreen } from '../menu'
-import ScreenPlaceholder from '../pages/ScreenPlaceholder'
 import AppHeader from './AppHeader'
+import ScreenView from './ScreenView'
 import { loadTabs, saveTabs } from './tabStorage'
 import type { TabState } from './tabStorage'
 
@@ -85,7 +85,7 @@ function MainLayout() {
       {
         key: screen.code,
         label: `[${screen.code}] ${screen.title}`,
-        children: <ScreenPlaceholder screen={screen} />,
+        children: <ScreenView screen={screen} />,
       },
     ]
   })

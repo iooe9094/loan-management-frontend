@@ -10,3 +10,11 @@ export type StaffResponse = Schemas['StaffResponse']
 
 // 영업일
 export type BusinessDateResponse = Schemas['BusinessDateResponse']
+
+// 고객
+export type CustomerResponse = Schemas['CustomerResponse']
+export type CustomerPage = Schemas['PageResponseCustomerResponse']
+export type CustomerCreateRequest = Schemas['CustomerCreateRequest']
+export type CustomerUpdateRequest = Schemas['CustomerUpdateRequest']
+export type ResidentNoSearchRequest = Schemas['ResidentNoSearchRequest']
+export type UnmaskRequest = Schemas['UnmaskRequest']

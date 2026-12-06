@@ -160,3 +160,22 @@ body {
 .placeholder-input {
   max-width: 320px;
 }
+
+/* ===== 업무 화면 공통 ===== */
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+.clickable-rows .ant-table-row {
+  cursor: pointer;
+}
+
+.row-selected > td {
+  background: #e6f0fa;
+}
