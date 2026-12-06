@@ -19,6 +19,11 @@ export function searchApplications(query: ApplicationSearchQuery): Promise<LoanA
   return api.get<LoanApplicationPage>(`/api/applications${toQueryString(query)}`)
 }
 
+/** 신청 단건 (최신 상태 다시 받기) */
+export function getApplication(applicationId: number): Promise<LoanApplicationResponse> {
+  return api.get<LoanApplicationResponse>(`/api/applications/${applicationId}`)
+}
+
 /** 대출 신청 접수 → 새 신청번호 (응답 201) */
 export function applyLoan(body: LoanApplicationCreateRequest): Promise<number> {
   return api.post<number>('/api/applications', body)

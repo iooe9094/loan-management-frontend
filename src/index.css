@@ -200,3 +200,15 @@ input.masked-text {
 .number-input {
   width: 100%;
 }
+
+.section-title {
+  margin-top: 16px !important;
+}
+
+.select-status {
+  width: 120px;
+}
+
+.select-customer {
+  width: 280px;
+}
