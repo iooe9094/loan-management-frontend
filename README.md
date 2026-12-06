@@ -1,75 +1,189 @@
-# React + TypeScript + Vite
+# 여신관리시스템 화면 (loan-management-frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+은행 내부 직원이 쓰는 **여신 단말 화면**입니다. 고객 관리부터 대출 신청·심사·실행, 상환, 연체 관리, 통계, 관리자 업무까지 **13개 화면**으로 구성했습니다.
+백엔드 API는 별도 저장소 **[loan-management-system](https://github.com/iooe9094/loan-management-system)**에 있습니다.
 
-Currently, two official plugins are available:
+![여러 화면을 탭으로 열어 둔 모습](docs/screenshots/06-dashboard.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| 구분 | 기술 |
+|---|---|
+| Language | TypeScript 6 |
+| UI | React 19, Ant Design 6 |
+| Build | Vite 8 |
+| 차트 | Recharts 3 |
+| API 타입 | openapi-typescript (백엔드 OpenAPI 문서에서 생성) |
+| HTTP | 브라우저 `fetch` (별도 라이브러리 없음) |
+| 배포 | nginx (root가 아닌 사용자로 실행하는 이미지) |
+| Lint | ESLint |
 
-## React Compiler
+## 화면 목록
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+은행 단말처럼 **화면번호**를 입력하거나 왼쪽 메뉴에서 화면을 엽니다.
 
-## Expanding the ESLint configuration
+| 메뉴 | 화면번호 | 화면 | 주요 기능 |
+|---|---|---|---|
+| 고객관리 | 1100 | 고객 조회 | 이름·연락처 / 실명번호 검색, 마스킹 표시, 사유 입력 후 원문 보기, 정보 수정, 해지 |
+| | 1200 | 고객 등록 | 실명번호 형식 검사, 중복 고객 안내 |
+| 상품관리 | 2100 | 대출상품 관리 | 상품 등록(금리·한도·기간·상환방식), 판매 상태 변경 |
+| 여신 | 3100 | 대출 신청 | 고객·상품 선택, 상품 한도 안에서 신청 |
+| | 3200 | 신청 심사 | 심사 시작·승인·거절·취소, 처리 이력 |
+| | 3300 | 대출 실행 | 승인 건 실행 → 계좌 개설, 상환 스케줄 생성 |
+| 계좌·상환 | 4100 | 대출계좌 조회 | 계좌 상세, 상환 스케줄(연체 회차 표시), 거래 내역 |
+| | 4200 | 상환 처리 | 영업일 기준 납입 예정액(연체이자 포함) 조회, 회차 상환 |
+| 통계 | 8100 | 여신 현황 | 대출잔액·연체율, 월별 추이, 상품별·고객별 현황 |
+| | 8200 | 연체 현황 | 연체 구간별 잔액·건전성 분류, 구간별 연체 계좌 |
+| 관리 | 9100 | 영업일 관리 | 영업일 변경(앞으로만) |
+| | 9200 | 배치 실행·이력 | 연체 판정 배치 수동 실행, 실행 이력 |
+| | 9300 | 개인정보 접속기록 | 실명번호 원문 조회 기록(직원·사유·접속 IP) |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 화면 캡처
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+> 캡처의 고객 정보는 모두 **테스트용 가짜 데이터**입니다.
+> 연체 시나리오를 보여 주기 위해 데모 DB의 영업일을 **2027-06-15**로 앞당겨 두어, 활성 계좌가 모두 연체 상태입니다.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+**로그인**
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+![로그인](docs/screenshots/01-login.png)
 
+**[1100] 고객 조회** — 목록은 마스킹, 사유를 선택해야 원문을 볼 수 있고 30초 뒤 자동으로 다시 가립니다.
+
+![고객 조회 - 원문 보기](docs/screenshots/02-customer-unmask.png)
+
+**[3200] 신청 심사** — 상태 변경마다 처리일시·사유·처리자가 이력으로 남습니다.
+
+![신청 심사](docs/screenshots/03-review.png)
+
+**[4100] 대출계좌 조회** — 상환 스케줄에서 연체 회차를 빨간 줄로 표시합니다.
+
+![대출계좌 조회](docs/screenshots/04-account.png)
+
+**[4200] 상환 처리** — 영업일 기준 연체일수·연체이자를 서버가 계산해 총 납입액을 보여 줍니다.
+
+![상환 처리](docs/screenshots/05-repayment.png)
+
+**[8100] 여신 현황**
+
+![여신 현황](docs/screenshots/06-dashboard.png)
+
+**[8200] 연체 현황** — 구간 행을 누르면 아래 목록이 그 구간의 계좌로 바뀝니다.
+
+![연체 현황](docs/screenshots/07-overdue.png)
+
+**[9300] 개인정보 접속기록** — 기록은 DB 트리거로 수정·삭제가 막혀 있습니다.
+
+![개인정보 접속기록](docs/screenshots/08-access-log.png)
+
+## 설계 포인트
+
+### 1. 은행 단말형 화면 구성
+- **MDI 탭**: 여러 화면을 탭으로 열어 두고 오가며 일할 수 있습니다. 탭을 옮겨도 각 화면의 검색 조건·선택 상태가 유지됩니다(최대 10개).
+- **화면번호 바로가기**: 좌측 상단에 `4200`을 입력하고 Enter → 상환 처리 화면이 열립니다.
+- **탭 복원**: 새로고침해도 열어 둔 탭이 돌아옵니다. 저장할 때 **사용자와 로그인 시각을 함께 기록**해, 다른 사용자나 다음 로그인에 이전 탭이 넘어가지 않습니다.
+- 상단에 **영업일**, 로그인 사용자, 접속 시각, **세션 남은 시간**을 항상 표시합니다.
+
+### 2. 세션과 인증
+- 서버 세션(30분)에 맞춘 **세션 타이머**: API를 호출할 때마다 다시 30분으로 늘어나고, `연장` 버튼으로 직접 연장할 수 있으며, 시간이 다 되면 자동 로그아웃됩니다.
+- 서버가 `401 UNAUTHORIZED`(세션 만료)로 응답하면 로그인 화면으로 돌아갑니다. 로그인 실패(`LOGIN_FAILED`)는 이 처리에서 제외해 오류 메시지만 보여 줍니다.
+
+### 3. CSRF 토큰
+- 서버가 내려 준 쿠키 `XSRF-TOKEN`의 값을 상태 변경 요청(POST·PUT·PATCH·DELETE)의 헤더 `X-XSRF-TOKEN`에 붙입니다.
+- 토큰이 만료돼 `CSRF_TOKEN_INVALID`가 오면 **토큰을 새로 받아 한 번만 다시 시도**합니다(무한 반복 방지).
+- 공통 API 함수(`src/api/client.ts`) 한 곳에서 처리하므로, 각 화면은 CSRF를 신경 쓰지 않습니다.
+
+### 4. 서버와 타입 맞추기
+- `npm run api:types`로 백엔드의 OpenAPI 문서에서 **요청·응답 타입을 생성**합니다. 서버 DTO가 바뀌면 화면 코드에서 **컴파일 오류로 드러납니다.**
+- 서버의 입력값 검증 오류(필드별 메시지)를 **해당 입력란 아래에 표시**합니다.
+- 화면의 입력 규칙(상품코드 형식, 금리·기간 범위 등)은 서버 검증과 같게 맞춰, 저장 버튼을 누르기 전에 안내합니다. 최종 검증은 서버가 합니다.
+
+### 5. 계산은 서버에서
+- 상환 스케줄, 연체이자, 납입 예정액, 통계는 **모두 서버가 계산**하고 화면은 표시만 합니다. 화면과 원장 금액이 어긋나는 일을 막기 위해서입니다.
+- 금액은 `원` 단위 천 단위 구분, 금리는 `5.50%` 형식으로 통일했습니다.
+
+### 6. 동시 작업과 오래된 응답
+- 조회를 빠르게 여러 번 누르면 **늦게 도착한 이전 응답은 무시**합니다(요청 순번 비교). 화면에 다른 조건의 결과가 섞이지 않습니다.
+- 다른 직원이 먼저 신청 상태나 영업일을 바꿨다면(서버의 낙관적 락 충돌, `409`) 안내 후 **최신 내용으로 다시 조회**합니다.
+
+### 7. 개인정보 처리
+- 목록·상세는 기본적으로 **마스킹된 값**만 받습니다.
+- 원문 보기는 **사유를 선택해야** 요청할 수 있고, 서버가 접속기록을 먼저 저장한 뒤에만 원문을 내려 줍니다. 원문은 **30초 뒤 자동으로 다시 가려집니다.**
+- 고객 정보 수정은 원문을 확인한 뒤에만 할 수 있습니다.
+- 실명번호 입력란은 `password` 타입이 아니라 **CSS로 글자를 가려**, 브라우저가 "비밀번호 저장"을 제안하지 않게 했습니다.
+- 실명번호 검색은 URL에 남지 않도록 **POST 본문**으로 보냅니다.
+- 화면 코드에는 **비밀 값이 없습니다.** 인증은 서버 세션 쿠키(`HttpOnly`)로만 합니다.
+
+### 8. 코드 분할
+- 13개 화면을 **화면별로 나눠 불러옵니다**(`React.lazy`). 탭을 처음 열 때 그 화면의 코드만 내려받습니다.
+- 차트 라이브러리(Recharts)는 **통계 화면을 열 때만** 내려받습니다.
+- 빌드 결과 공통 묶음은 약 762 KB(gzip 248 KB)로, Ant Design 기본 구성 요소가 대부분입니다. 경고 기준을 측정값에 맞춰 800 KB로 조정했습니다.
+
+### 9. 배포 보안 (nginx)
+| 항목 | 설정 |
+|---|---|
+| 실행 사용자 | `nginx-unprivileged` 이미지 → root가 아닌 사용자, 8080 포트 |
+| 보안 헤더 | CSP(자기 도메인 리소스만 허용), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy` |
+| 버전 숨김 | `server_tokens off` (응답에 nginx 버전 미노출) |
+| 접속 IP | 사용자가 보낸 `X-Forwarded-For`를 버리고 **실제 접속 IP로 덮어써서** 백엔드에 전달 → 접속기록 IP 위조 방지 |
+| 헤더 중복 방지 | 백엔드도 보내는 보안 헤더는 API 응답에서 한 번만 나가도록 정리 |
+| 캐시 | 파일 이름에 해시가 붙는 `/assets/`는 1년, `index.html`은 매번 확인 → 배포 즉시 새 화면 적용 |
+| 기타 | 검색 엔진 수집 차단(`noindex`), 요청 본문 크기 제한 |
+
+## 실행 방법
+
+### A. 전체 실행 (Docker Compose)
+
+백엔드 저장소의 `docker-compose.yml`이 이 저장소를 함께 빌드합니다. 두 저장소를 **같은 폴더 안에 나란히** 받은 뒤,
+[백엔드 README](https://github.com/iooe9094/loan-management-system)의 **A. 전체 실행** 순서를 따르세요.
+
+```bash
+cd loan-management-system
+docker compose --profile full up -d --build
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+→ `http://localhost:8088`
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### B. 개발 실행
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+**사전 준비:** Node.js 22, 백엔드 개발 실행(`http://localhost:8080`)
+
+```bash
+npm ci
+npm run dev
+```
+
+→ `http://localhost:5173`
+
+- 개발 서버가 `/api` 요청을 `localhost:8080`으로 전달하므로 화면과 API가 **같은 주소**처럼 동작합니다(CORS 설정 불필요).
+- 개발 서버도 nginx와 같은 방식으로 `X-Forwarded-For`를 실제 접속 IP로 덮어씁니다.
+
+### 기타 명령
+
+| 명령 | 내용 |
+|---|---|
+| `npm run lint` | ESLint 검사 |
+| `npm run build` | 타입 검사 + 운영용 빌드 (`dist/`) |
+| `npm run api:types` | 백엔드 OpenAPI 문서로 `src/api/schema.d.ts` 다시 생성 (백엔드를 `dev` 프로필로 실행 중이어야 함) |
+
+## 프로젝트 구조
 
 ```
+src/
+├── api/          공통 fetch 함수(CSRF·세션 만료 처리), 업무별 API, 생성된 타입(schema.d.ts)
+├── auth/         로그인 상태 (Context)
+├── stores/       영업일 상태 (모든 화면이 같은 값을 공유)
+├── layout/       MDI 탭, 상단바, 세션 타이머, 탭 복원, 화면 지연 로딩
+├── components/   금액 입력, 고객 선택, 실명번호 입력, 코드 태그
+├── pages/        업무별 화면 (customer, product, application, account, repayment, statistics, admin)
+├── utils/        날짜·금액·금리 형식, 오류 메시지, 폼 오류 표시
+└── menu.ts       화면번호·메뉴 정의
+
+Dockerfile        빌드(Node) → 실행(nginx-unprivileged) 2단계 이미지
+nginx.conf        보안 헤더, /api 전달, 캐시 정책
+docs/screenshots/ README 캡처
+```
+
+## 실무 대비 단순화한 부분
+
+- **관리자 1명** 기준이라 역할별 메뉴·버튼 제어가 없습니다. 백엔드에 역할이 생기면 메뉴 정의(`menu.ts`)에 필요한 역할을 붙여 확장할 수 있습니다.
+- 화면 자동 테스트(컴포넌트·E2E)는 작성하지 않았고, 모든 화면을 브라우저에서 직접 확인했습니다. 다음 단계로 Playwright 같은 도구로 주요 업무 흐름(신청 → 심사 → 실행 → 상환)을 검증할 수 있습니다.
+- 데스크톱 단말 사용을 전제로 해서 **모바일 화면은 지원하지 않습니다.**
+- 조회 결과의 **엑셀 다운로드·인쇄** 기능은 없습니다. 실무에서는 다운로드도 개인정보 처리 기록 대상입니다.
