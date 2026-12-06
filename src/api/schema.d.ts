@@ -988,18 +988,6 @@ export interface components {
             changedAt?: string;
             changedBy?: string;
         };
-        LoanAccountSearchCondition: {
-            /** Format: int64 */
-            customerId?: number;
-            /** @enum {string} */
-            status?: "ACTIVE" | "OVERDUE" | "PAID_OFF";
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            offset?: number;
-        };
         PageResponseLoanAccountResponse: {
             content?: components["schemas"]["LoanAccountResponse"][];
             /** Format: int32 */
@@ -1495,8 +1483,11 @@ export interface operations {
     };
     getAccounts: {
         parameters: {
-            query: {
-                condition: components["schemas"]["LoanAccountSearchCondition"];
+            query?: {
+                customerId?: number;
+                status?: "ACTIVE" | "OVERDUE" | "PAID_OFF";
+                page?: number;
+                size?: number;
             };
             header?: never;
             path?: never;

@@ -212,3 +212,18 @@ input.masked-text {
 .select-customer {
   width: 280px;
 }
+
+.row-overdue > td {
+  background: #fff1f0;
+}
+
+.summary-row > td {
+  font-weight: 600;
+  background: #fafafa;
+}
+
+.panel-loading {
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+}

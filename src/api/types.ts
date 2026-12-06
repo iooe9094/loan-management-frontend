@@ -34,3 +34,18 @@ export type ApplicationStatus = NonNullable<LoanApplicationResponse['status']>
 export type ApproveRequest = Schemas['ApproveRequest']
 export type ReasonRequest = Schemas['ReasonRequest']
 export type ReviewStartRequest = Schemas['ReviewStartRequest']
+
+// 대출 실행·계좌
+export type ExecuteRequest = Schemas['ExecuteRequest']
+export type LoanAccountResponse = Schemas['LoanAccountResponse']
+export type LoanAccountDetailResponse = Schemas['LoanAccountDetailResponse']
+export type LoanAccountPage = Schemas['PageResponseLoanAccountResponse']
+export type AccountStatus = NonNullable<LoanAccountResponse['status']>
+export type RepaymentScheduleResponse = Schemas['RepaymentScheduleResponse']
+export type ScheduleStatus = NonNullable<RepaymentScheduleResponse['status']>
+
+// 상환
+export type RepaymentRequest = Schemas['RepaymentRequest']
+export type RepaymentResultResponse = Schemas['RepaymentResultResponse']
+export type RepaymentTransactionResponse = Schemas['RepaymentTransactionResponse']
+export type RepaymentDueResponse = Schemas['RepaymentDueResponse']
