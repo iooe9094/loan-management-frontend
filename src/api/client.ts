@@ -46,10 +46,16 @@ const UNKNOWN_ERROR: ErrorBody = {
 }
 
 let unauthorizedHandler: (() => void) | null = null
+let activityHandler: (() => void) | null = null
 
-/** 로그인이 풀렸을 때(401 UNAUTHORIZED) 할 일 등록 → F2에서 로그인 화면 이동을 연결 */
+/** 로그인이 풀렸을 때(401 UNAUTHORIZED) 할 일 등록 → 로그인 화면으로 이동 */
 export function setUnauthorizedHandler(handler: () => void): void {
   unauthorizedHandler = handler
+}
+
+/** 🆕 서버와 통신할 때마다 할 일 등록 → 세션 타이머를 다시 채움 (서버 세션도 이때 연장됨) */
+export function setActivityHandler(handler: (() => void) | null): void {
+  activityHandler = handler
 }
 
 function readCookie(name: string): string | null {
@@ -123,6 +129,11 @@ async function request<T>(method: Method, path: string, body?: unknown, retried 
   } catch {
     // 서버가 꺼져 있거나 네트워크가 끊긴 경우
     throw new ApiError(0, NETWORK_ERROR)
+  }
+
+  // 🆕 서버가 응답했다 = 세션이 연장됐다 (401은 세션이 없으므로 제외)
+  if (response.status !== 401) {
+    activityHandler?.()
   }
 
   if (response.ok) {

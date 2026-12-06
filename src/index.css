@@ -78,7 +78,7 @@ body {
 .app-header-right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   color: #ffffff;
 }
 
@@ -91,4 +91,35 @@ body {
   padding: 12px;
   overflow: auto;
   background: #f0f2f5;
+}
+
+/* ===== 헤더 정보 ===== */
+.business-date {
+  padding: 0 10px;
+  line-height: 28px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+.business-date-tag {
+  margin-left: 6px;
+  margin-inline-end: 0;
+}
+
+.header-muted {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.session-timer {
+  font-variant-numeric: tabular-nums;
+}
+
+.session-timer-warning {
+  color: #ff7875;
+  font-weight: 700;
+}
+
+.session-extend {
+  padding: 0 4px;
+  color: #ffffff;
 }

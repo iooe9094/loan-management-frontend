@@ -1,12 +1,11 @@
-import { Button, Layout, Menu } from 'antd'
+import { Layout, Menu } from 'antd'
 import type { MenuProps } from 'antd'
-import { LogoutOutlined } from '@ant-design/icons'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router'
-import { useAuth } from '../auth/useAuth'
 import { ALL_SCREENS, MENU_GROUPS } from '../menu'
 import ScreenPlaceholder from '../pages/ScreenPlaceholder'
+import AppHeader from './AppHeader'
 
-const { Header, Sider, Content } = Layout
+const { Sider, Content } = Layout
 
 const MENU_ITEMS: MenuProps['items'] = MENU_GROUPS.map((group) => ({
   key: group.key,
@@ -20,23 +19,12 @@ const MENU_ITEMS: MenuProps['items'] = MENU_GROUPS.map((group) => ({
 const OPEN_KEYS = MENU_GROUPS.map((group) => group.key)
 
 function MainLayout() {
-  const { staff, logout } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
 
   return (
     <Layout className="app-root">
-      <Header className="app-header">
-        <span className="app-title">여신관리시스템</span>
-        <div className="app-header-right">
-          <span>
-            {staff?.staffName} ({staff?.loginId})
-          </span>
-          <Button size="small" icon={<LogoutOutlined />} onClick={() => void logout()}>
-            로그아웃
-          </Button>
-        </div>
-      </Header>
+      <AppHeader />
       <Layout>
         <Sider width={240} theme="light" className="app-sider">
           <Menu
