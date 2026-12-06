@@ -925,16 +925,6 @@ export interface components {
             targetId?: number;
             reason?: string;
         };
-        CustomerSearchCondition: {
-            name?: string;
-            phone?: string;
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            offset?: number;
-        };
         PageResponseCustomerResponse: {
             content?: components["schemas"]["CustomerResponse"][];
             /** Format: int32 */
@@ -1221,8 +1211,11 @@ export interface operations {
     };
     getCustomers: {
         parameters: {
-            query: {
-                condition: components["schemas"]["CustomerSearchCondition"];
+            query?: {
+                name?: string;
+                phone?: string;
+                page?: number;
+                size?: number;
             };
             header?: never;
             path?: never;
