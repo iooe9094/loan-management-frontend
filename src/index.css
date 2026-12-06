@@ -6,6 +6,11 @@ body,
   margin: 0;
 }
 
+/* Ant Design <App>이 화면 전체를 div로 감싸므로, 그 div도 창 높이를 채우게 함 */
+.ant-app {
+  height: 100%;
+}
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
 }
@@ -88,11 +93,12 @@ body {
   border-right: 1px solid #d9d9d9;
 }
 
+/* 업무 영역: 상단바·왼쪽 메뉴는 고정, 이 영역만 스크롤 */
 .app-content {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  overflow: hidden;
+  overflow: auto;
   background: #f0f2f5;
 }
 
@@ -133,21 +139,23 @@ body {
 }
 
 /* ===== MDI 탭 ===== */
+/* 내용이 짧으면 영역을 채우고, 길면 그만큼 늘어나서 .app-content가 스크롤 */
 .mdi-tabs {
-  flex: 1;
-  min-height: 0;
+  flex: 1 0 auto;
 }
 
+/* 탭 줄은 스크롤해도 위에 고정 */
 .mdi-tabs > .ant-tabs-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   margin: 0;
   padding: 6px 8px 0;
   background: #ffffff;
 }
 
 .mdi-tabs > .ant-tabs-content-holder {
-  min-height: 0;
   padding: 12px;
-  overflow: auto;
 }
 
 .mdi-empty {
