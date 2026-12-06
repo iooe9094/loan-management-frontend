@@ -227,3 +227,22 @@ input.masked-text {
   justify-content: center;
   padding: 24px;
 }
+
+.due-total {
+  color: #1f4e79;
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.repay-form {
+  margin-top: 12px;
+}
+
+.amount-field {
+  width: 260px;
+}
+
+.table-under-form {
+  margin-top: 12px;
+}

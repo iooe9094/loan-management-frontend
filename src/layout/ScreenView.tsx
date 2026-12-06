@@ -6,6 +6,7 @@ import LoanExecutePage from '../pages/application/LoanExecutePage'
 import CustomerRegisterPage from '../pages/customer/CustomerRegisterPage'
 import CustomerSearchPage from '../pages/customer/CustomerSearchPage'
 import ProductManagePage from '../pages/product/ProductManagePage'
+import RepaymentPage from '../pages/repayment/RepaymentPage'
 import ScreenPlaceholder from '../pages/ScreenPlaceholder'
 
 type Props = {
@@ -29,6 +30,8 @@ function ScreenView({ screen }: Props) {
       return <LoanExecutePage />
     case '4100':
       return <AccountSearchPage />
+    case '4200':
+      return <RepaymentPage />
     default:
       return <ScreenPlaceholder screen={screen} />
   }
