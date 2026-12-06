@@ -55,3 +55,17 @@ export type RepaymentRequest = Schemas['RepaymentRequest']
 export type RepaymentResultResponse = Schemas['RepaymentResultResponse']
 export type RepaymentTransactionResponse = Schemas['RepaymentTransactionResponse']
 export type RepaymentDueResponse = Schemas['RepaymentDueResponse']
+
+// 통계
+export type DashboardSummaryResponse = Schemas['DashboardSummaryResponse']
+export type StatusCountResponse = Schemas['StatusCountResponse']
+export type ProductStatisticsResponse = Schemas['ProductStatisticsResponse']
+export type ProductStatisticsRow = Schemas['ProductStatisticsRow']
+export type CustomerLoanStatisticsResponse = Schemas['CustomerLoanStatisticsResponse']
+export type CustomerLoanRow = Schemas['CustomerLoanRow']
+export type MonthlyTrendResponse = Schemas['MonthlyTrendResponse']
+export type MonthlyTrend = Schemas['MonthlyTrend']
+export type OverdueStatisticsResponse = Schemas['OverdueStatisticsResponse']
+export type OverdueBucketRow = Schemas['OverdueBucketRow']
+export type OverdueAccountRow = Schemas['OverdueAccountRow']
+export type OverdueBucket = NonNullable<OverdueBucketRow['bucket']>

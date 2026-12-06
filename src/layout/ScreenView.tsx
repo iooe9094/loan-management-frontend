@@ -10,6 +10,8 @@ import CustomerSearchPage from '../pages/customer/CustomerSearchPage'
 import ProductManagePage from '../pages/product/ProductManagePage'
 import RepaymentPage from '../pages/repayment/RepaymentPage'
 import ScreenPlaceholder from '../pages/ScreenPlaceholder'
+import DashboardPage from '../pages/statistics/DashboardPage'
+import OverdueStatusPage from '../pages/statistics/OverdueStatusPage'
 
 type Props = {
   screen: Screen
@@ -34,6 +36,10 @@ function ScreenView({ screen }: Props) {
       return <AccountSearchPage />
     case '4200':
       return <RepaymentPage />
+    case '8100':
+      return <DashboardPage />
+    case '8200':
+      return <OverdueStatusPage />
     case '9100':
       return <BusinessDatePage />
     case '9200':
